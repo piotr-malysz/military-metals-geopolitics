@@ -139,7 +139,11 @@ def h3_test(setup: H3Setup, n_perm: int, rng: np.random.Generator) -> dict:
     d_real = np.zeros(len(setup.months))
     d_real[setup.real_pos] = 1.0
     b3, b12 = setup.contrast.coefficients(d_real)
-    sets = draw_event_sets(setup.eligible_ord, k, n_perm, rng)
+    try:
+        sets = draw_event_sets(setup.eligible_ord, k, n_perm, rng)
+    except RuntimeError:            # too few months away from the events to place a pseudo-event set
+        out.update({"testable": False, "b3": b3, "b12": b12, "d": b12 - b3, "p": np.nan})
+        return out
     pos = np.vectorize(setup.pos_of.get)(sets)
     d_perm = setup.contrast.contrast(dummies_from_sets(len(setup.months), pos))
     d = b12 - b3
