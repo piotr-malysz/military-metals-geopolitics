@@ -1,7 +1,9 @@
 # Results
 
 `research/` holds the run on the research sample (1999-2019) at the commit recorded in `summary.json`; `holdout/`
-will hold the single scoring of 2020-01 onwards.
+holds the single scoring of 2020-01 to 2026-10 (commit d274b26, recorded in `.scored_holdout`), with the registered
+H2 and H4 tests (`h2.csv`, `h4.csv`, the latter with the European NATO sensitivity). The figures and their data are
+in `../figures`.
 
 | file | content |
 |---|---|

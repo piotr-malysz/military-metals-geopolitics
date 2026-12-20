@@ -363,3 +363,11 @@ results were seen. The OECD Inventory agrees with the China event list (tungsten
 tungstate export tax to 2015; antimony export quotas to 2016; a 5% export tax on unwrought antimony every year to
 2024, so no end to code). Each primary HS6 code has a single CN8 line, so no finer code exists. Details and results:
 DETAILS.md.
+
+2026-12-20, holdout (`results/holdout`): scored once at commit d274b26, as the owner asked. A first attempt at commit
+dee3002 stopped in the sensitivities (tungsten ores, HS 261100, have one month above the floor in 2020-2026, so their
+regression has no solution); the files it had written were deleted unopened and no marker was written. The code was
+changed to report such a series as not estimable, and the scoring was run once; the primary tests' code was the same
+in both. The holdout rule for H1 ("confirmed if the sign holds and the Holm-corrected p < 0.10") is applied as
+written; where the research sample did not support a test, a pass in the holdout is reported as a holdout finding,
+not a confirmation. Figures for the README were drawn after scoring (`figures/`).
