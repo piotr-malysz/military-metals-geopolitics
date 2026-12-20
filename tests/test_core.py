@@ -319,3 +319,16 @@ def test_h1_reports_a_series_without_enough_months():
     inp = analysis.Inputs(metals={"tungsten": frame}, shocks=shocks, war_events=[])
     res = analysis.h1(inp, ("1999-01", "2003-12"))
     assert res["note"].str.startswith("not estimable").all() and res["p"].isna().all()
+
+
+def test_figures_draw_on_synthetic_inputs(tmp_path):
+    from warmetals import figures
+    inp = _synthetic_inputs(0.05, seed=13)
+    inp.metals["antimony"] = inp.metals["tungsten"].copy()
+    idx = inp.metals["tungsten"].index
+    share = pd.DataFrame({"china_share": np.linspace(0.9, 0.1, len(idx)), "spread_nonchina_china": 0.0}, index=idx)
+    inp.extra.update({"tungsten": share, "antimony": share})
+    paths = analysis.event_paths(inp, ("1999-01", "2023-12"))
+    made = figures.make_all(inp, paths, tmp_path)
+    assert all(p.exists() and p.stat().st_size > 10_000 for p in made)
+    assert (tmp_path / "data" / "fig2_average_paths.csv").exists()

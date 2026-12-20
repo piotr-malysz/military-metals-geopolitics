@@ -4,20 +4,29 @@
 their large moves driven by Chinese export policy? And does a war premium last, so that a European buyer should
 stock up after an outbreak, or fade?
 
-**Answer so far (research sample, 1999-2019).** War shocks did not raise the price that EU buyers paid for tungsten or
-antimony relative to copper and zinc: the 3-month responses are within ±2% and none is significant, although the
-design would have seen a 5% response in 78-93% of simulations. After the dated war events (four for tungsten, three
-for antimony) the excess price was 14-16% higher three months on and back near zero after a year, but with so few
-events this fade is not significant (p 0.13 and 0.05; Holm 0.13 and 0.11). The holdout (2020-01 to 2026-10), which
-holds the Chinese export controls and the tests of policy against war (H2) and of rearmament (H4), has not been scored
-yet.
+**Answer.** In the prices EU importers paid from 1999 to 2026, wars did not make tungsten or antimony dearer
+relative to copper and zinc in a way a buyer could act on. In 1999-2019 the 3-month responses to war shocks are
+within ±2% and none is significant, although a 5% response would have been found in 78-93% of simulations. In
+2020-2026 only antimony after geopolitical acts rose (+4.5%, Holm p 0.04), partly because copper and zinc fell, and
+not in every sensitivity. The largest moves came with China's export measures: antimony's excess price rose by 0.95
+in logs in the year after its two tightening steps of 2024 and fell back after the US ban was suspended in 2025.
+But the registered test of policy against war (H2) did not pass (for antimony the China measures explain 13% of
+monthly changes against 4% for war, p 0.21), and neither did the fade of a war premium (H3) or rearmament (H4).
 
-| test (research sample) | tungsten | antimony | registered rule | result |
+| test | tungsten | antimony | registered rule | result |
 |---|---|---|---|---|
-| H1: response of the excess price at 3 months to a 1-s.d. shock, threats / acts | -1.7% / +1.4% | +1.5% / -0.7% | one-sided, Holm, 5% | not supported (Holm p >= 0.77) |
-| H3: change in the response from 3 to 12 months after war events | -14 pp (p 0.13) | -15 pp (p 0.05) | permutation, Holm, 5% | not supported (Holm p 0.13, 0.11) |
+| H1, 1999-2019: response at 3 months to a 1-s.d. shock, threats / acts | -1.7% / +1.4% | +1.5% / -0.7% | one-sided, Holm, 5% | not supported |
+| H1, holdout 2020-2026 | +2.1% / +4.6% | -1.4% / **+4.5%** | sign and Holm p < 0.10 | antimony acts passes (Holm p 0.04), the others not |
+| H3, 1999-2019: change from 3 to 12 months after war events | -14 pp (p 0.13) | -15 pp (p 0.05) | permutation, Holm, 5% | not supported |
+| H3, holdout | +45 pp (p 1.00) | -3 pp (p 0.32) | d < 0 and Holm p < 0.10 | not confirmed |
+| H2, 2009-2026: share of monthly changes explained, China / war | 3% / 5% (p 0.80) | 13% / 4% (p 0.21) | bootstrap, Holm, 5% | not supported |
+| H4, annual: slope on world military spending growth | 0.28 (p 0.42) | 4.45 (p 0.06) | HAC, Holm, 5% | not supported |
 | Power: H1 with a planted 5% response / H3 with a planted 20% premium that fades | 82-84% / 44% | 78-93% / 50% | | |
 | Check: Comext against USGS prices (quarterly changes) | corr 0.33 | | exploratory below 0.3 | tungsten tests stand |
+
+![Excess price with events](figures/fig1_excess_price.png)
+![Average paths after events](figures/fig2_average_paths.png)
+![China's share of EU imports](figures/fig3_china_share.png)
 
 Not investment advice.
 
@@ -40,6 +49,7 @@ pip install -r requirements-lock.txt && pip install -e . --no-deps
 python -m warmetals data                       # download into data/ (not committed) with SHA-256 in a manifest
 python -m warmetals run --sample research      # about 75 seconds
 python -m warmetals run --sample holdout       # scores the holdout once; a second run needs --force
+python -m warmetals figures                     # the three figures and their data
 pytest -q
 ```
 

@@ -1,4 +1,4 @@
-"""Command line: warmetals data | run --sample research | run --sample holdout [--force]."""
+"""Command line: warmetals data | run --sample research | run --sample holdout [--force] | figures."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import analysis, checks, data, guard, pipeline
+from . import analysis, checks, data, figures, guard, pipeline
 from . import events as ev
 from .config import (
     CONTROLS,
@@ -182,6 +182,13 @@ def cmd_run(args) -> None:
     print(json.dumps(_jsonable({k: res[k] for k in ("h1", "h3") if k in res}), indent=1)[:4000])
 
 
+def cmd_figures(args) -> None:
+    paths = pd.concat([pd.read_csv(RESULTS / s / "event_paths.csv") for s in ("research", "holdout")
+                       if (RESULTS / s / "event_paths.csv").exists()])
+    for png in figures.make_all(pipeline.build(), paths):
+        print(png)
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="warmetals")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -193,6 +200,8 @@ def main(argv=None) -> None:
     r.add_argument("--force", action="store_true", help="rerun a scored sample (log it in PLAN.md first)")
     r.add_argument("--reason", default="", help="why a scored sample is rerun")
     r.set_defaults(func=cmd_run)
+    f = sub.add_parser("figures", help="draw the README figures from the results")
+    f.set_defaults(func=cmd_figures)
     args = ap.parse_args(argv)
     args.func(args)
 

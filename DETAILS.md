@@ -1,7 +1,8 @@
 # Details
 
-How the registered plan ([PLAN.md](PLAN.md), registered on 2026-12-20 by commit 610696a) was carried out, and the
-results of the research sample (1999-2019). The holdout (2020-01 to 2026-10) has not been scored yet.
+How the registered plan ([PLAN.md](PLAN.md), registered on 2026-12-20 by commit 610696a) was carried out, the
+results of the research sample (1999-2019) and of the holdout (2020-01 to 2026-10), scored once on 2026-12-20 at
+commit 9e36bb6.
 
 ## Data as used
 
@@ -125,12 +126,92 @@ tungsten response to acts at 3 months is +3.4% (p 0.02). Six-month price windows
   antimony every year to 2024, so there was no end to code. The tungsten ores still carried a 20% export tax in
   2024. The Inventory ends in 2024. No difference with the event list was found.
 
-## Holdout
+## Holdout (2020-01 to 2026-10), scored once
 
-Not scored. A pre-flight on 2026-12-20 counted, without computing any statistic: 79 months for H1 (2020-01 to
-2026-07), three war events with a 12-month outcome for H3 (2022-01, 2023-10, 2025-06) and 33 months eligible for
-pseudo-events, 214 months and four (tungsten) or five (antimony) China events for H2 (2009-01 to 2026-10), and ten
-months of 2026 for H4.
+Scored on 2026-12-20 at commit 9e36bb6 (`results/.scored_holdout`). A first attempt at 29f388a stopped in the
+sensitivities, because tungsten ores (HS 261100) have only one month above the quantity floor in 2020-2026; the files
+it had written were deleted unopened, the code was changed to report such a series as not estimable, and the scoring
+was run once more. The primary tests' code did not change between the two. The key numbers were checked
+independently as for the research sample (H1 and H4 with statsmodels HAC, the H2 partial R-squared with statsmodels
+OLS).
+
+### H1 in the holdout
+
+| metal | shock | response at 3 months | s.e. | p | Holm p |
+|---|---|---|---|---|---|
+| tungsten | threats | +2.1% | 3.1% | 0.25 | 0.53 |
+| tungsten | acts | +4.6% | 5.0% | 0.18 | 0.53 |
+| antimony | threats | -1.4% | 1.2% | 0.88 | 0.88 |
+| antimony | acts | +4.5% | 1.9% | 0.011 | 0.042 |
+
+One of the four passes the holdout bar (positive, Holm p below 0.10): the response of antimony to acts. It is not a
+confirmation of H1, which the research sample did not support (the same response there was -0.7%). Estimated leg by
+leg (so the parts do not add up exactly), antimony itself rose 3.3% (t 1.6) and copper and zinc fell 1.9% (t -2.1):
+broad-use metals falling after geopolitical acts is part of the result. Across the sensitivities the response keeps
+its sign, with unadjusted p from 0.011 (other floors) to 0.45 (AI-GPR); it is above 0.10 with World Bank controls,
+six-month windows, antimony oxides and AI-GPR. The `confirmed` column in `results/holdout/h1.csv` applies the holdout
+rule on its own.
+
+### H3 in the holdout
+
+| metal | events | b(3) | b(12) | d | p | Holm p |
+|---|---|---|---|---|---|---|
+| tungsten | 2022-01, 2023-10, 2025-06 | +1.7% | +46.6% | +44.9 pp | 1.00 | 1.00 |
+| antimony | 2022-01, 2023-10, 2025-06 | -0.7% | -3.3% | -2.6 pp | 0.32 | 0.65 |
+
+**Not confirmed.** In the holdout there was no premium three months after the events, and for tungsten the excess
+price kept rising for a year after June 2025, the months of the price surge that followed China's export licensing.
+
+### H2: Chinese policy or war (registered test, 2009-01 to 2026-10)
+
+| metal | months | China events | partial R-squared, China block | war block | p | Holm p |
+|---|---|---|---|---|---|---|
+| tungsten | 214 | 4 | 3.4% | 5.4% | 0.80 | 0.80 |
+| antimony | 214 | 5 | 13.2% | 4.2% | 0.21 | 0.43 |
+
+**Not supported.** For antimony the China dummies explain three times as much of the monthly changes as the war
+shocks, but the bootstrap cannot exclude that the difference is chance. For tungsten the war block explains more: the
+2025-2026 rise came more than three months after the February 2025 licensing rule, outside the window of the China
+dummies (months 0 to 3), and the war shocks of those months take part of it.
+
+Event by event (reported without a threshold, `results/holdout/event_paths.csv`): after the antimony licensing of
+August 2024 the excess price was 0.52 higher in logs after 3 months and 1.33 after a year; after the ban on exports to
+the US of December 2024, 0.39 and 0.58; after the suspension of that ban in November 2025 it fell by 0.63 in 3 months
+and 1.06 in 6. After tungsten's licensing of February 2025 it was 0.04 higher after 3 months and 0.33 after a year.
+Averaged, the two antimony tightening events were followed by a rise of 0.95 in logs over 12 months, the six war
+events with a full year by a fall of 0.11 (figure 2). China's share of the EU's antimony imports fell from about 90%
+before 2016 to almost nothing by 2025, while its share of tungstates rose to 90-100% for most of late 2025 and 2026
+(figure 3).
+
+### H4: rearmament (registered test, annual)
+
+| metal | years | slope on world spending growth | s.e. | p | Holm p | minimum detectable |
+|---|---|---|---|---|---|---|
+| tungsten | 1999-2025 | 0.28 | 1.45 | 0.42 | 0.42 | 3.6 |
+| antimony | 2002-2025 | 4.45 | 2.75 | 0.060 | 0.12 | 6.9 |
+
+**Not supported.** With European NATO members' spending instead (sensitivity) the slopes are 2.35 (p 0.08) and 0.64
+(p 0.38).
+
+### Holdout sensitivities
+
+Tungsten ores (HS 261100) cannot be estimated in the holdout (one month above the floor); with a 20% floor or
+one-month prices tungsten loses 22 and 42 of its 79 months, so EU imports of tungstates have become thinner. Full
+table: `results/holdout/sensitivities.csv`.
+
+## What the results mean
+
+- **A war premium that a buyer should wait out was not found.** The excess price did not rise after war shocks in
+  1999-2019, with power to see 5%; in 2020-2026 only antimony after acts passes the holdout bar, partly because copper
+  and zinc fell, and not robustly.
+- **Whether a premium fades** could not be settled: in 1999-2019 the shape was there (+14-16% after 3 months, near
+  zero after a year) but not significant with three or four events, and in 2020-2026 there was no premium to fade.
+- **Policy against war (H2)** was not settled by the registered test; the largest antimony moves of 2024-2026 came
+  with China's measures and reversed with the suspension, which the event paths show but the test cannot separate
+  from chance with five events.
+- **Rearmament (H4)** showed no reliable link at the annual frequency, with low power.
+- For a European buyer this points to China's export measures, not outbreaks of war, as the episodes to prepare for,
+  as the plan's prior expected, but the evidence for that is descriptive, not a passed test.
 
 ## Credits
 
