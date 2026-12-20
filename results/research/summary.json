@@ -1,0 +1,208 @@
+{
+  "sample": "research",
+  "window": [
+    "1999-01",
+    "2019-12"
+  ],
+  "commit": "97165bd159476bc3560b673727db87ed41136e09",
+  "war_threshold": 0.4875968800578413,
+  "war_flagged_months": [
+    "1990-08",
+    "1990-09",
+    "1991-01",
+    "1991-02",
+    "1998-05",
+    "1998-08",
+    "2001-09",
+    "2001-10",
+    "2001-11",
+    "2001-12",
+    "2003-03",
+    "2011-03",
+    "2014-07",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2023-10",
+    "2025-06",
+    "2026-03",
+    "2026-04"
+  ],
+  "war_events": [
+    "1990-08",
+    "1998-05",
+    "2001-09",
+    "2003-03",
+    "2011-03",
+    "2014-07",
+    "2022-01",
+    "2023-10",
+    "2025-06",
+    "2026-03"
+  ],
+  "expected_missed": [
+    "1999-03",
+    "2008-08",
+    "2014-03"
+  ],
+  "h1": [
+    {
+      "metal": "tungsten",
+      "component": "threats",
+      "h": 3,
+      "coef": -0.017136322890386205,
+      "se": 0.01849411366869116,
+      "t": -0.926582543904033,
+      "p": 0.8224489600108593,
+      "n": 243,
+      "p_holm": 1.0,
+      "supported": false
+    },
+    {
+      "metal": "tungsten",
+      "component": "acts",
+      "h": 3,
+      "coef": 0.014230609134272027,
+      "se": 0.016404600106172642,
+      "t": 0.8674767468984145,
+      "p": 0.19328668336308338,
+      "n": 243,
+      "p_holm": 0.7731467334523335,
+      "supported": false
+    },
+    {
+      "metal": "antimony",
+      "component": "threats",
+      "h": 3,
+      "coef": 0.01537634358684039,
+      "se": 0.01855187490474641,
+      "t": 0.8288296285841398,
+      "p": 0.20410194821411504,
+      "n": 207,
+      "p_holm": 0.7731467334523335,
+      "supported": false
+    },
+    {
+      "metal": "antimony",
+      "component": "acts",
+      "h": 3,
+      "coef": -0.00743943212003861,
+      "se": 0.028871516201545072,
+      "t": -0.2576737594280028,
+      "p": 0.6015361685521778,
+      "n": 207,
+      "p_holm": 1.0,
+      "supported": false
+    }
+  ],
+  "h3": [
+    {
+      "metal": "tungsten",
+      "k": 4,
+      "events": "2001-09 2003-03 2011-03 2014-07",
+      "n": 234,
+      "testable": true,
+      "b3": 0.16409825377709375,
+      "b12": 0.02262778687900179,
+      "d": -0.14147046689809195,
+      "p": 0.1265,
+      "p_holm": 0.1265,
+      "supported": false
+    },
+    {
+      "metal": "antimony",
+      "k": 3,
+      "events": "2003-03 2011-03 2014-07",
+      "n": 198,
+      "testable": true,
+      "b3": 0.14047837286121514,
+      "b12": -0.012394408650571202,
+      "d": -0.15287278151178635,
+      "p": 0.054,
+      "p_holm": 0.108,
+      "supported": false
+    }
+  ],
+  "h2_design": [
+    {
+      "metal": "tungsten",
+      "start": "2009-01",
+      "end": "2019-12",
+      "n": 132,
+      "partial_r2_china": 0.009509439277240987,
+      "partial_r2_war": 0.04076580116358846,
+      "diff": -0.03125636188634747,
+      "p": 0.979,
+      "china_events_in_span": 2,
+      "p_holm": 1.0,
+      "supported": false
+    },
+    {
+      "metal": "antimony",
+      "start": "2009-01",
+      "end": "2019-12",
+      "n": 132,
+      "partial_r2_china": 0.02264431352287776,
+      "partial_r2_war": 0.012444351424912885,
+      "diff": 0.010199962097964876,
+      "p": 0.8045,
+      "china_events_in_span": 1,
+      "p_holm": 1.0,
+      "supported": false
+    }
+  ],
+  "h4_design": [
+    {
+      "metal": "tungsten",
+      "growth": "world_growth",
+      "years": "1999-2018",
+      "n": 20,
+      "slope": 0.3256146994210079,
+      "se": 1.6821363736009647,
+      "p": 0.424339267051873,
+      "mde": 4.188519570266402,
+      "p_holm": 0.424339267051873,
+      "supported": false
+    },
+    {
+      "metal": "antimony",
+      "growth": "world_growth",
+      "years": "2002-2018",
+      "n": 17,
+      "slope": 1.5702918425009826,
+      "se": 1.4135424531431682,
+      "p": 0.14205274450584005,
+      "mde": 3.519720708326489,
+      "p_holm": 0.2841054890116801,
+      "supported": false
+    }
+  ],
+  "check_usgs": {
+    "segments": {
+      "concentrate": {
+        "quarters": 27,
+        "corr": 0.20358724857106317,
+        "months_parsed": 82
+      },
+      "apt": {
+        "quarters": 39,
+        "corr": 0.43317031900152725,
+        "months_parsed": 120
+      }
+    },
+    "pooled_quarters": 66,
+    "pooled_corr": 0.33252547345207123,
+    "done": true,
+    "tungsten_exploratory": false,
+    "reports_read": 203,
+    "reports_with_month": 202,
+    "rule": "pooled correlation of quarterly log changes; exploratory below 0.3, not done below 20 quarters"
+  },
+  "floors_kg": {
+    "tungsten": 69120.40000000001,
+    "antimony": 514514.15
+  },
+  "seconds": 73,
+  "data_manifest_sha256": "7ed37496d6fb1b8ae87c31ef0bc5718ccd35f307dad4f435c4e5544487dc0648"
+}
