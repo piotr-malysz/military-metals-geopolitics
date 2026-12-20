@@ -296,3 +296,14 @@ def test_guard(tmp_path):
         guard.require_unscored("holdout", results=tmp_path)
     guard.require_unscored("holdout", force=True, results=tmp_path)
     guard.require_unscored("research", results=tmp_path)
+
+
+def test_h3_without_room_for_pseudo_events_is_not_testable():
+    idx = months("1999-01", 60)
+    rng = np.random.default_rng(11)
+    e = pd.Series(np.cumsum(rng.normal(scale=0.02, size=60)), index=idx)
+    frame = pd.DataFrame({"log_metal": e, "log_control": 0.0, "e": e})
+    shocks = pd.DataFrame({"threats": rng.normal(size=60), "acts": rng.normal(size=60)}, index=idx)
+    inp = analysis.Inputs(metals={"tungsten": frame}, shocks=shocks, war_events=[idx[i] for i in (10, 20, 30)])
+    res = analysis.h3(inp, ("1999-01", "2003-12"), np.random.default_rng(0), n_perm=100)
+    assert not bool(res.loc[0, "testable"]) and np.isnan(res.loc[0, "p"])
