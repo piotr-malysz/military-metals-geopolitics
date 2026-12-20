@@ -78,7 +78,7 @@ turned into a decision rule for a buyer and an investor.
 | source | content | access | handling |
 |---|---|---|---|
 | Eurostat Comext, dataset DS-045409 (EU trade since 1988 by HS2-4-6 and CN8) | monthly EU imports, value in EUR and quantity in 100 kg, reporter EU (EU27_2020), partners EXT_EU (all non-EU) and CN | free API, no key | unit value = value / quantity; downloaded at run time |
-| World Bank, Commodity Price Data (Pink Sheet), monthly | aluminium, copper, lead, nickel, tin, zinc, from 1960 | free | sensitivity control index |
+| World Bank, Commodity Price Data (Pink Sheet), monthly | copper and zinc, from 1960 | free | sensitivity: the controls at exchange prices |
 | USGS, Mineral Industry Surveys, tungsten (monthly PDFs, archive from 2003) | tungsten concentrate prices 2003-2009 and European APT prices about 2010-2019 (Metal Bulletin), APT monthly averages 2024-2025 (Argus); 2021-2022 only percentage changes | free | validation of the Comext tungsten price only; parsed at run time; the prices come from Metal Bulletin and Argus, so the series is not committed or published |
 | Fastmarkets figures quoted in its public articles | APT cif Rotterdam and Baltimore on a few dates (2024-12-06, 2025-12-05, 2026-04-24 peak, 2026-12-04) | public articles only | validation points, quoted with source; no subscription data |
 | Caldara-Iacoviello GPR and AI-GPR (matteoiacoviello.com) | GPR daily from 1985 and monthly from 1900; AI-GPR daily from 1960 with acts and threats | free; the authors ask for the website and the download date to be cited | downloaded at run time |
@@ -86,7 +86,6 @@ turned into a decision rule for a buyer and an investor.
 | SIPRI Military Expenditure Database | military spending by country, 1949-2025, constant USD and share of GDP | free for non-commercial use with reference to SIPRI; commercial use (including internal tools) needs a licence | downloaded at run time; only statistics published |
 | UCDP datasets (Uppsala) | armed conflicts and events from 1989 | free, no registration; cite the UCDP articles | check of the war-event rule only |
 | Official notices of China's Ministry of Commerce and General Administration of Customs | export controls, licences, bans, suspensions and entity lists for tungsten and antimony, with dates | public | the event list, compiled and checked before registration |
-| ArturSepp/TrendFollowingSystems (as in commodity-sleeve-pl) | daily futures: gold, silver, platinum, palladium, copper | free, GitHub | secondary daily layer only |
 
 Not used: Fastmarkets, Argus, Asian Metal, SMM and Mysteel price histories (subscription); the World Bank and IMF
 price lists (no tungsten or antimony; the IMF has cobalt and molybdenum only); CME tungsten futures (first trades
@@ -99,11 +98,11 @@ on 2026-12-06 and 2026-12-08, no history yet; noted as the first exchange hedge 
   powders; primary), with HS 282580 (antimony oxides) as a sensitivity. Tungsten is on NATO's list of
   defence-critical raw materials; antimony is not, but is kept for its ammunition use (USGS), and the results are
   reported per metal so that the classification can be judged.
-- **Control metals C:** refined copper cathodes 740311, zinc 790111 and tin 800110, measured the same way (Comext,
-  extra-EU). Left out: aluminium (on NATO's list), nickel (the largest defence share among base metals) and lead
-  (ammunition). Tin had Chinese export quotas until 2017, so a sensitivity drops it. The control index is the
-  equal-weight mean of the controls' log prices, each normalised to its research-sample mean. The World Bank index
-  of the six base metals is a second sensitivity.
+- **Control metals C:** refined copper cathodes 740311 and zinc 790111, measured the same way (Comext, extra-EU).
+  Left out: aluminium (on NATO's list), nickel (the largest defence share among base metals), lead (ammunition) and
+  tin (Chinese export quotas until 2017). The control index is the equal-weight mean of the two controls' log
+  prices, each normalised to its research-sample mean. World Bank monthly prices of copper and zinc are a
+  sensitivity.
 - **Price:** for each metal, P_t = (V_t + V_t-1 + V_t-2) / (Q_t + Q_t-1 + Q_t-2), the value-weighted unit value of
   the last three months of extra-EU imports. P_t is missing if the three-month quantity is below a floor: 10% of the
   median three-month quantity in the research sample, fixed before any test. The finest code Comext offers is used.
@@ -134,7 +133,6 @@ on 2026-12-06 and 2026-12-08, no history yet; noted as the first exchange hedge 
   - 2025-12 (date to check): tungsten export licences limited to 15 firms for 2026-2027, +1;
   - 2026-07 (date to check): 14 European entities added to the antimony export-control list, +1;
   - annual tungsten mining quotas: included only if a rule for a "large" change can be fixed before registration.
-  - Tin, a control metal: China's export quotas until January 2017 are listed for the sensitivity without tin.
 - **Rearmament R.** Annual growth of world military spending (SIPRI, constant USD); sensitivity: European NATO
   members only.
 
@@ -144,7 +142,6 @@ on 2026-12-06 and 2026-12-08, no history yet; noted as the first exchange hedge 
 |---|---|---|
 | research | 1999-01 (tungsten) or 2002-01 (antimony) to 2019-12 | design, the floor, the event threshold, power |
 | holdout | 2020-01 to the last Comext month at the run (2026-10 at the audit) | scored once |
-| daily (secondary) | 1985-01 to 2026-07-10 (the futures file's end), research to 2019-12 | S1 only |
 
 Prior knowledge to declare: the 2025-2026 rise of tungsten and the rise and fall of antimony are public, have been
 read about in the news while planning, and a few Comext unit values from those years were seen in the data audit.
@@ -154,13 +151,13 @@ decomposition of known episodes, not a forecast, and is reported that way.
 
 ## Hypotheses
 
-Responses are estimated by local projections (Jordà 2005): for each horizon h = 0, ..., 24 months, e(t+h) - e(t-1)
+Responses are estimated by local projections (Jordà 2005): for each horizon h = 0, ..., 12 months, e(t+h) - e(t-1)
 is regressed on the shock in month t, three lags of the monthly change in e, and the China event dummies of months
 t-3 to t; Newey-West errors with h + 1 lags. Each test is run for tungsten and antimony separately.
 
 - **H1 (war premium).** War shocks raise the excess price of military metals: the response at h = 3 to s(threats) or
   to s(acts) is positive. Four one-sided tests (two metals, two components), Holm-corrected, research sample;
-  confirmed in the holdout if the sign holds and the Holm-corrected p < 0.10. The whole response path from 0 to 24
+  confirmed in the holdout if the sign holds and the Holm-corrected p < 0.10. The whole response path from 0 to 12
   months is reported, for e and for each leg.
 - **H2 (policy or war).** Over the whole sample, Chinese supply events explain more of the monthly changes in e than
   war shocks: in the regression with both (China events as signed dummies for months 0 to +3, both war components
@@ -173,11 +170,7 @@ t-3 to t; Newey-West errors with h + 1 lags. Each test is run for tungsten and a
 - **H4 (rearmament).** Growth in world military spending in year y is positively related to the excess price change
   in year y+1 (annual, 1999-2025; slope test with HAC errors). Expected to have low power; the minimum detectable
   effect is reported beside the result.
-- **S1 (daily, secondary).** On days in the top 1% of daily AI-GPR threat shocks, and separately of act shocks,
-  palladium (with Russia as a large supplier) and gold outperform copper over the following five sessions
-  (permutation test, research sample to 2019, confirmed on 2020-2026). This shows whether the daily channel of war
-  runs through supply (palladium) or safety (gold) in metals that can be measured daily.
-- **Reported without a threshold:** each event's path of e and of both legs over months -3 to +24; China's share of
+- **Reported without a threshold:** each event's path of e and of both legs over months -3 to +12; China's share of
   EU import quantity and the China / non-China price spread around each China event and each sanctions date; all
   sensitivities.
 
@@ -205,7 +198,7 @@ h = 3 that fades by half or fully by h = 12 is added, and the rejection rate is 
 - **Event rule:** the war-event rule against the UCDP list (see "Events").
 - **Sensitivities:** the World Bank control index; a floor of 5% and 20%; one-month and six-month price windows;
   the alternative HS codes; China-only prices; leaving out 2020-03 to 2020-06 (pandemic shipping); the classic GPR
-  threats and acts instead of AI-GPR; controls without tin; horizons h = 6 for H1 and h = 24 for H3.
+  threats and acts instead of AI-GPR.
 - **Unit tests:** unit values from synthetic value and quantity; the floor; no look-ahead in s_t (data after month
   t leave s_t unchanged); permutation p-values on synthetic data with and without a planted effect.
 
@@ -241,12 +234,12 @@ under "Added after the first run".
 ```
 warmetals/
     config.py      every pre-registered parameter
-    data.py        Comext, World Bank, USGS MIS parser, GPR, SIPRI, UCDP, Sepp file; SHA-256 manifest
+    data.py        Comext, World Bank, USGS MIS parser, GPR, SIPRI, UCDP; SHA-256 manifest
     prices.py      unit values, the floor, three-month prices, the control index, excess prices
     events.py      war shocks and events, China events, rearmament
     tests_stats.py regressions with HAC errors, permutation and block bootstrap, Holm
     power.py       planted-effect simulations
-    analysis.py    H1-H4, S1, sensitivities
+    analysis.py    H1-H4, sensitivities
     guard.py, report.py, cli.py
 tests/
 results/
@@ -255,21 +248,23 @@ PLAN.md, README.md, DETAILS.md
 
 README in the usual form: the question, a one-line answer, a table of key results and three figures: (1) the
 excess price of tungsten and antimony with war and China events marked; (2) the average path of e after war events
-and after China tightening events, months -3 to +24; (3) China's share of EU imports around the China events.
+and after China tightening events, months -3 to +12; (3) China's share of EU imports around the China events.
 
 ## Open decisions
 
 1. Name of the repository: proposal `commodity-war-premium`.
 2. Metals: tungsten and antimony only, or also bismuth, molybdenum or rare earths (more events, less "military")?
-   The control basket after the literature review: copper, zinc and tin, or copper and zinc only?
 3. The war-event threshold (97.5th percentile, 6-month merging); the AI-GPR index as primary and the classic index
    as sensitivity, or the reverse (the classic index is peer-reviewed, AI-GPR is a working paper).
 4. The China event list: each entry checked against the OECD Inventory and the official notice; mining quotas in or
    out.
-5. Horizons: h = 3 for the premium and 12 against 3 for its fade, or longer (the literature finds slow responses).
-6. The daily layer S1: keep or drop.
-7. Buy Fastmarkets history for an exact Rotterdam price: no by default.
+5. Buy Fastmarkets history for an exact Rotterdam price: no by default.
 
+Closed on 2026-12-20:
+- Control basket: copper and zinc.
+- Horizons: the premium at 3 months (H1) and its fade from 3 to 12 months (H3); responses are estimated and
+  reported to 12 months.
+- The daily layer (S1, palladium and gold against copper on daily geopolitical shocks): dropped.
 ## Data checks before registration (2026-12-20)
 
 The data audit read only the following; no excess price, regression, event window or test was computed.
@@ -283,5 +278,7 @@ The data audit read only the following; no excess price, regression, event windo
 - Fastmarkets public figures for 2024-12, 2025-12, 2026-04 and 2026-12 (from its articles).
 - World Bank and IMF price lists: checked for tungsten and antimony (absent). GPR daily file: downloaded, not read.
   UN Comtrade: one preview request (US imports of 284180, 2025-01), which works without a key.
+- Comext, control metals (2026-12-20, after the basket was decided): HS 740311 and 790111, extra-EU, have a
+  quantity in all 334 months from 1999-01 to 2026-10; only the count of months was read, no value.
 - Literature review (LITERATURE.md), 2026-12-20: no data were read; the price facts it quotes come from the
   publications themselves.
