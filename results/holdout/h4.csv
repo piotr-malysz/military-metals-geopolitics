@@ -1,0 +1,5 @@
+metal,growth,years,n,slope,se,p,mde,p_holm,supported
+tungsten,world_growth,1999-2025,27,0.281699,1.45095,0.423814,3.61286,0.423814,False
+antimony,world_growth,2002-2025,24,4.44703,2.7527,0.0602255,6.85423,0.120451,False
+tungsten,nato_europe_growth,1999-2025,27,2.34577,1.64411,0.0830083,4.09384,0.166017,False
+antimony,nato_europe_growth,2002-2025,24,0.638828,2.13857,0.383979,5.32503,0.383979,False

@@ -348,4 +348,26 @@ The data audit read only the following; no excess price, regression, event windo
 
 ## Added after the first run (not pre-registered)
 
-Nothing yet.
+2026-12-20, found while writing the code (commit 8d01ebd), before any test was run:
+- The USGS monthly reports quote the U.S. free-market APT price (from Metal Bulletin, later Platts), not a European
+  one as "Data" says. The Comext check uses that price from 2010 and concentrates before, as registered otherwise.
+  The reports for 2008-07 to 2010-06 and for 2014-01 to 2014-09 each cover three or six months; their prices are read
+  month by month, and every price is dated by the month it refers to, which in 2003-2007 is often the month after
+  the report.
+- Comext: the reporter is the fixed EU27_2020 aggregate and the partner EXT_EU27_2020, as "EU (EU27_2020)" in
+  "Data" says; Comext's "EU" changes composition and counted the UK as a member until 2020.
+- Eurostat's terms were confirmed: reuse is allowed with the source acknowledged and changes stated.
+
+2026-12-20, research run (`results/research`, commit 8d01ebd): run as registered; nothing was changed after the
+results were seen. The OECD Inventory agrees with the China event list (tungsten export quotas to 2014 and the
+tungstate export tax to 2015; antimony export quotas to 2016; a 5% export tax on unwrought antimony every year to
+2024, so no end to code). Each primary HS6 code has a single CN8 line, so no finer code exists. Details and results:
+DETAILS.md.
+
+2026-12-20, holdout (`results/holdout`): scored once at commit d274b26, as the owner asked. A first attempt at commit
+dee3002 stopped in the sensitivities (tungsten ores, HS 261100, have one month above the floor in 2020-2026, so their
+regression has no solution); the files it had written were deleted unopened and no marker was written. The code was
+changed to report such a series as not estimable, and the scoring was run once; the primary tests' code was the same
+in both. The holdout rule for H1 ("confirmed if the sign holds and the Holm-corrected p < 0.10") is applied as
+written; where the research sample did not support a test, a pass in the holdout is reported as a holdout finding,
+not a confirmation. Figures for the README were drawn after scoring (`figures/`).

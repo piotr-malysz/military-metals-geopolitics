@@ -1,0 +1,9 @@
+delta,metal,component,power,power_holm,sims
+0.05,tungsten,threats,0.816,0.782,500
+0.05,tungsten,acts,0.842,0.806,500
+0.05,antimony,threats,0.928,0.904,500
+0.05,antimony,acts,0.78,0.74,500
+0.1,tungsten,threats,1,1,500
+0.1,tungsten,acts,0.998,0.998,500
+0.1,antimony,threats,1,1,500
+0.1,antimony,acts,0.996,0.996,500
