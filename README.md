@@ -4,12 +4,13 @@
 their large moves driven by Chinese export policy? And does a war premium last, so that a European buyer should
 stock up after an outbreak, or fade?
 
-**Answer so far (research sample, 1999-2019).** War shocks did not raise the price that EU buyers paid for tungsten
-or antimony relative to copper and zinc: the 3-month responses are within ±2% and none is significant, although the
-design would have seen a 5% response in 78-93% of simulations. After the dated war events (four for tungsten,
-three for antimony) the excess price was 14-16% higher three months on and back near zero after a year, but with so
-few events this fade is not significant (p 0.13 and 0.05; Holm 0.13 and 0.11). The holdout (2020-01 to 2026-10), which holds the Chinese export
-controls and the tests of policy against war (H2) and of rearmament (H4), has not been scored yet.
+**Answer so far (research sample, 1999-2019).** War shocks did not raise the price that EU buyers paid for tungsten or
+antimony relative to copper and zinc: the 3-month responses are within ±2% and none is significant, although the
+design would have seen a 5% response in 78-93% of simulations. After the dated war events (four for tungsten, three
+for antimony) the excess price was 14-16% higher three months on and back near zero after a year, but with so few
+events this fade is not significant (p 0.13 and 0.05; Holm 0.13 and 0.11). The holdout (2020-01 to 2026-10), which
+holds the Chinese export controls and the tests of policy against war (H2) and of rearmament (H4), has not been scored
+yet.
 
 | test (research sample) | tungsten | antimony | registered rule | result |
 |---|---|---|---|---|
