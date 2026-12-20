@@ -4,7 +4,7 @@
 their large moves driven by Chinese export policy? And does a war premium last, so that a European buyer should
 stock up after an outbreak, or fade?
 
-**Answer.** Not known yet. The research plan is in [PLAN.md](PLAN.md); it is a draft until the open decisions at its
-end are closed and it is committed as registered.
+**Answer.** Not known yet. The research plan in [PLAN.md](PLAN.md) was registered on 2026-12-20, before any
+price series was built; the literature behind it is in [LITERATURE.md](LITERATURE.md).
 
 Not investment advice.

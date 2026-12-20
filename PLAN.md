@@ -1,10 +1,9 @@
 # Wars, rearmament or Beijing: what moves the prices of military metals? Research plan
 
-**DRAFT of 2026-12-20, not registered.** Nothing here is fixed until the open decisions at the end are closed and
-the commit that removes this bold marker is made. Up to registration the only data looked at are those listed under
-"Data checks before registration". From registration on, the questions, samples, metals, events, hypotheses, tests
-and decision rules are fixed; anything added later is listed at the end under "Added after the first run (not
-pre-registered)".
+**Registered on 2026-12-20**, by the commit that removed the draft marker from this paragraph. Up to registration
+the only data looked at are those listed under "Data checks before registration". From registration on, the
+questions, samples, metals, events, hypotheses, tests and decision rules are fixed; anything added later is listed at
+the end under "Added after the first run (not pre-registered)".
 
 ## Question
 
@@ -155,8 +154,8 @@ on 2026-12-06 and 2026-12-08, no history yet; noted as the first exchange hedge 
     and graphite anodes, and no tungsten or antimony items;
   - annual export quota settings while quotas existed (tungsten to 2014, antimony to 2016): routine, not coded; only
     the end of each quota regime is coded;
-  - export duties on antimony (challenged in WTO DS508): the date they ended is not yet confirmed (see "Open
-    decisions").
+  - export duties on antimony (challenged in WTO DS508): no official date of their end was found before
+    registration, so they are left out.
   The 2026-07 event follows EU sanctions on Russia, so it is also listed beside the war events (see "Sanctions on
   metal producers" above).
 - **Rearmament R.** Annual growth of world military spending (SIPRI, constant USD); sensitivity: European NATO
@@ -181,6 +180,15 @@ Responses are estimated by local projections (Jordà 2005): for each horizon h =
 is regressed on the shock in month t, three lags of the monthly change in e, and the China event dummies of months
 t-3 to t; Newey-West errors with h + 1 lags. Each test is run for tungsten and antimony separately.
 
+Conventions, fixed with the plan:
+- Every regression has a constant. The two war shocks enter the same regression, so each response holds the other
+  fixed; each is divided by its standard deviation over 1999-01 to 2019-12, so responses are per standard deviation.
+- The China dummies are the metal's own events (an event marked "both" counts for each metal), signed +1 or -1.
+- A month t belongs to a sample if t and t + h both lie in it; lags may reach back before its start. A month is
+  dropped if any value it needs is missing (a price below the floor is missing).
+- Research-sample tests are one-sided at 5% after the Holm correction stated for each hypothesis. A hypothesis that
+  the research sample does not support is still scored in the holdout and reported.
+
 - **H1 (war premium).** War shocks raise the excess price of military metals: the response at h = 3 to s(threats) or
   to s(acts) is positive. Four one-sided tests (two metals, two components), Holm-corrected, research sample;
   confirmed in the holdout if the sign holds and the Holm-corrected p < 0.10. The whole response path from 0 to 12
@@ -189,14 +197,27 @@ t-3 to t; Newey-West errors with h + 1 lags. Each test is run for tungsten and a
   Chinese supply events explain more of the monthly changes in e than war shocks: in the regression with both (China
   events as signed dummies for months 0 to +3, both war components with three lags), the partial R-squared of the
   China block exceeds that of the war block. Test: stationary block bootstrap of the difference (mean block 6 months).
-  Also reported event by event.
+  Also reported event by event. Details: Delta e(t) on a constant, the four China dummies and s(threats), s(acts)
+  with lags 0 to 3; the partial R-squared of a block is (SSR without the block - SSR with all) / SSR without the
+  block; 2,000 bootstrap draws of the months; p is the share of draws with a difference at or below zero; Holm
+  across the two metals. Because the span reaches into the holdout, the registered H2 test is run once, with the
+  holdout; the research run reports the same statistic for 2009-01 to 2019-12 as a design check only.
 - **H3 (does the premium last?).** After dated war events, the excess price falls back: the local-projection
   response to the war-event dummy at h = 12 is below that at h = 3. Test: permutation, with pseudo-events drawn from
   months without a real event within 6 months (10,000 draws), one-sided; Holm across the two metals. The decision
-  reading: if H1 and H3 hold, buying after an outbreak paid a premium that faded.
+  reading: if H1 and H3 hold, buying after an outbreak paid a premium that faded. Details: the statistic is
+  d = b(12) - b(3), from the same local projections with the war-event dummy in place of the shocks; a pseudo-event
+  set has as many months as the real set, each at least 6 months from every real event and from the others, among
+  months with both the 3- and the 12-month outcome; p is the share of pseudo sets with d at or below the real d. The
+  holdout is tested the same way with its own events and pseudo-events; H3 is confirmed there if d < 0 and the
+  Holm-corrected p < 0.10. A sample with fewer than two events for a metal is reported as not testable.
 - **H4 (rearmament).** Growth in world military spending in year y is positively related to the excess price change
   in year y+1 (annual, 1999-2025; slope test with HAC errors). Expected to have low power; the minimum detectable
-  effect is reported beside the result.
+  effect is reported beside the result. Details: growth is the log change of world spending in constant USD; the
+  excess price change is the mean of e over year y+1 minus that over year y, each year needing at least 9 months;
+  Newey-West with 2 lags; one-sided at 5%, Holm across the two metals; the minimum detectable effect is 2.49
+  standard errors (80% power). Like H2, it spans the holdout and is run once with it; the research run reports the
+  years to 2019 as a design check only.
 - **Reported without a threshold:** each event's path of e and of both legs over months -3 to +12; China's share of
   EU import quantity and the China / non-China price spread around each China event and each sanctions date; all
   sensitivities.
@@ -214,11 +235,21 @@ each, with the series' own residuals resampled in blocks), and the share of reje
 result. For H3, real event months are shifted at random to build event-free series, a premium of 10% and of 20% at
 h = 3 that fades by half or fully by h = 12 is added, and the rejection rate is reported the same way.
 
+How the effects are planted: for H1, the monthly changes of e are resampled in stationary blocks (mean length 6)
+and cumulated, which removes any link to the shocks, and 0.05 or 0.10 times the standardised shock of month t is
+added to the 3-month change e(t+3) - e(t-1); the rejection rate at one-sided 5% is reported unadjusted and with the
+Holm correction over the four tests. For H3, a pseudo-event set is drawn as in the test and the path is added to e
+in levels: a straight line from 0 at h = -1 to the premium at h = 3, then to half or none of it at h = 12, held
+afterwards; each of the 500 simulations is tested with 1,000 permutation draws.
+
 ## Checks
 
 - **Comext against USGS (tungsten):** correlation of three-month log changes of the Comext price with the USGS
   European APT price 2010-2019 (and concentrate 2003-2009). If it is below 0.3, the tungsten tests become
-  exploratory. Not done: only a few levels were compared by eye in the audit.
+  exploratory. Not done: only a few levels were compared by eye in the audit. Details: the USGS price is the
+  midpoint of the monthly range quoted; changes are taken over non-overlapping calendar quarters (March, June,
+  September, December); if fewer than 20 quarters can be read from the reports, the check is reported as not done and
+  the tungsten tests stand.
 - **Comext against Fastmarkets:** the four public Fastmarkets points beside the Comext price of the same months.
 - **Homogeneity (Silver 2010):** the tungstate code mixes products; if Comext offers finer CN8 codes for the same
   goods, their unit values are compared with the HS6 price, and the finest consistent code is used.
@@ -277,16 +308,13 @@ README in the usual form: the question, a one-line answer, a table of key result
 excess price of tungsten and antimony with war and China events marked; (2) the average path of e after war events
 and after China tightening events, months -3 to +12; (3) China's share of EU imports around the China events.
 
-## Open decisions
+## Decisions
 
-1. Buy Fastmarkets history for an exact Rotterdam price: no by default.
-2. The end of China's export duties on antimony: take the year from the OECD Inventory (export taxes by HS6 and
-   year) and the Tariff Adjustment Plan that dropped them; code it -1 in the month that plan was published, or
-   leave it out if no official date can be found.
-
-The repository's name is left to the owner and is not part of the plan.
+None open. The repository's name is left to the owner and is not part of the plan.
 
 Closed on 2026-12-20:
+- Fastmarkets history: not bought; Comext is the price, Fastmarkets public points a check.
+- Export duties on antimony: no official end date found, so not coded.
 - War events: the 97.5th percentile of the research sample, events within 6 months merged.
 - China events: the list in "Events", checked against the official notices; mining quotas not coded.
 - Metals: tungsten and antimony only.
@@ -317,3 +345,7 @@ The data audit read only the following; no excess price, regression, event windo
   "Events"; no price was looked at for the purpose.
 - Literature review (LITERATURE.md), 2026-12-20: no data were read; the price facts it quotes come from the
   publications themselves.
+
+## Added after the first run (not pre-registered)
+
+Nothing yet.
