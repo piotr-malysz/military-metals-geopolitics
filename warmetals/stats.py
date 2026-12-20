@@ -42,11 +42,17 @@ def newey_west(X: np.ndarray, u: np.ndarray, lags: int) -> np.ndarray:
     return bread @ s @ bread
 
 
+class NotEstimable(ValueError):
+    pass
+
+
 def ols(y: pd.Series, X: pd.DataFrame, nw_lags: int) -> Fit:
     """OLS with a constant already in X; columns that are all zero (an event dummy without events in the sample)
-    are dropped."""
+    are dropped. Raises NotEstimable when there are fewer months than coefficients or the columns are collinear."""
     X = X.loc[:, (X != 0).any(axis=0)]
     Xa, ya = X.to_numpy(float), y.to_numpy(float)
+    if len(ya) <= Xa.shape[1] or np.linalg.matrix_rank(Xa) < Xa.shape[1]:
+        raise NotEstimable(f"{len(ya)} months for {Xa.shape[1]} coefficients")
     beta, *_ = np.linalg.lstsq(Xa, ya, rcond=None)
     u = ya - Xa @ beta
     cov = newey_west(Xa, u, nw_lags)

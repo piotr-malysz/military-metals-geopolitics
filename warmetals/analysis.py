@@ -34,6 +34,7 @@ from .config import (
 )
 from .stats import (
     EventContrast,
+    NotEstimable,
     draw_event_sets,
     dummies_from_sets,
     holm,
@@ -74,14 +75,21 @@ def metal_sample(metal: str, sample: tuple[str, str]) -> tuple[str, str]:
 def h1(inp: Inputs, sample: tuple[str, str], alpha: float = ALPHA, holdout: bool = False) -> pd.DataFrame:
     rows = []
     for metal, df in inp.metals.items():
-        fit = local_projection(df["e"], inp.shocks[list(COMPONENTS)], inp.china(metal), H1_HORIZON,
-                               metal_sample(metal, sample))
+        try:
+            fit = local_projection(df["e"], inp.shocks[list(COMPONENTS)], inp.china(metal), H1_HORIZON,
+                                   metal_sample(metal, sample))
+        except NotEstimable as err:          # a series with too few months above the floor
+            for c in COMPONENTS:
+                rows.append({"metal": metal, "component": c, "h": H1_HORIZON, "coef": np.nan, "se": np.nan,
+                             "t": np.nan, "p": np.nan, "n": 0, "note": f"not estimable: {err}"})
+            continue
         for c in COMPONENTS:
             rows.append({"metal": metal, "component": c, "h": H1_HORIZON, "coef": float(fit.coef[c]),
-                         "se": float(fit.se[c]), "t": fit.t(c), "p": fit.p_greater(c), "n": fit.n})
+                         "se": float(fit.se[c]), "t": fit.t(c), "p": fit.p_greater(c), "n": fit.n, "note": ""})
     out = pd.DataFrame(rows)
-    adj = holm({i: p for i, p in enumerate(out["p"])})
-    out["p_holm"] = [adj[i] for i in range(len(out))]
+    ok = out["p"].notna()
+    adj = holm({i: p for i, p in out.loc[ok, "p"].items()}) if ok.any() else {}
+    out["p_holm"] = [adj.get(i, np.nan) for i in out.index]
     if holdout:
         out["confirmed"] = (out["coef"] > 0) & (out["p_holm"] < alpha)
     else:
