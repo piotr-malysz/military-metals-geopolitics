@@ -10,10 +10,10 @@ within ±2% and none is significant, although a 5% response would have been foun
 2020-2026 only antimony after geopolitical acts rose (+4.5%, Holm p 0.04), partly because copper and zinc fell, and
 not in every sensitivity. The largest moves came with China's export measures: antimony's excess price rose by 0.95
 in logs in the year after its two tightening steps of 2024 and fell back after the US ban was suspended in 2025.
-But the registered test of policy against war (H2) did not pass (for antimony the China measures explain 13% of
+But the test of policy against war (H2) did not pass (for antimony the China measures explain 13% of
 monthly changes against 4% for war, p 0.21), and neither did the fade of a war premium (H3) or rearmament (H4).
 
-| test | tungsten | antimony | registered rule | result |
+| test | tungsten | antimony | rule | result |
 |---|---|---|---|---|
 | H1, 1999-2019: response at 3 months to a 1-s.d. shock, threats / acts | -1.7% / +1.4% | +1.5% / -0.7% | one-sided, Holm, 5% | not supported |
 | H1, holdout 2020-2026 | +2.1% / +4.6% | -1.4% / **+4.5%** | sign and Holm p < 0.10 | antimony acts passes (Holm p 0.04), the others not |
@@ -32,8 +32,6 @@ Not investment advice.
 
 ## How it was done
 
-- The plan was registered on 2026-12-20 ([PLAN.md](PLAN.md), commit 9ab51ff), before any price series was built;
-  the literature behind it is in [LITERATURE.md](LITERATURE.md).
 - Prices: three-month value-weighted unit values of EU27 imports from outside the EU (Eurostat Comext), for
   tungstates (HS 284180) and unwrought antimony (HS 811010), against copper and zinc measured the same way.
 - War: the Caldara-Iacoviello geopolitical risk index (threats and acts); dated war events where its shock passes

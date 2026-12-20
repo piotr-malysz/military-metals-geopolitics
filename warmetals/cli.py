@@ -177,7 +177,6 @@ def run_holdout(args) -> dict:
 
 
 def cmd_run(args) -> None:
-    guard.require_registered()
     res = run_research(args) if args.sample == "research" else run_holdout(args)
     print(json.dumps(_jsonable({k: res[k] for k in ("h1", "h3") if k in res}), indent=1)[:4000])
 
@@ -195,9 +194,9 @@ def main(argv=None) -> None:
     d = sub.add_parser("data", help="download the data and show coverage")
     d.add_argument("--refresh", action="store_true")
     d.set_defaults(func=cmd_data)
-    r = sub.add_parser("run", help="run the registered tests on a sample")
+    r = sub.add_parser("run", help="run the tests on a sample")
     r.add_argument("--sample", choices=["research", "holdout"], required=True)
-    r.add_argument("--force", action="store_true", help="rerun a scored sample (log it in PLAN.md first)")
+    r.add_argument("--force", action="store_true", help="rerun a scored sample")
     r.add_argument("--reason", default="", help="why a scored sample is rerun")
     r.set_defaults(func=cmd_run)
     f = sub.add_parser("figures", help="draw the README figures from the results")

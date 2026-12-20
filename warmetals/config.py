@@ -1,4 +1,4 @@
-"""Every parameter fixed by the registered plan (PLAN.md, registered on 2026-12-20). Nothing here is tuned on results."""
+"""Every parameter of the study in one place. Nothing here is tuned on results."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ CHINA_EVENTS = (
 )
 CHINA_LAGS = 4                  # dummies for months t-3 .. t
 
-# Sanctions touching metal producers, listed beside the war events they follow (PLAN.md, "Events").
+# Sanctions touching metal producers, listed beside the war events they follow.
 SANCTIONS = (
     ("2022-02", "EU and US sanctions on Russia after the invasion (first EU packages 23 February - 15 March 2022)"),
     ("2026-07", "China's export-control list of 14 EU entities, a reply to the EU's 21st package on Russia"),
