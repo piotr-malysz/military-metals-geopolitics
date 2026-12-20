@@ -1,5 +1,4 @@
-"""The registered hypotheses H1-H4, the responses and event paths reported without a threshold, and the power
-simulations (PLAN.md, "Hypotheses" and "Power")."""
+"""The hypotheses H1-H4, the responses and event paths reported without a threshold, and the power simulations."""
 
 from __future__ import annotations
 
@@ -273,7 +272,7 @@ def event_paths(inp: Inputs, sample: tuple[str, str], months_before: int = 3, mo
 def power_h1(inp: Inputs, rng: np.random.Generator, n_sims: int = POWER_SIMS, deltas=H1_DELTAS,
              sample: tuple[str, str] = RESEARCH) -> pd.DataFrame:
     """Null series from resampled monthly changes of e (stationary blocks, mean 6), cumulated; delta x (standardised
-    shock) added to the 3-month change for both components; the four tests run as registered."""
+    shock) added to the 3-month change for both components; the four tests run as in the main analysis."""
     out = []
     for delta in deltas:
         rej = {(m, c): 0 for m in inp.metals for c in COMPONENTS}

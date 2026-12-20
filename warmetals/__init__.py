@@ -1,3 +1,3 @@
-"""Wars, rearmament or Beijing: what moves the prices of military metals? See PLAN.md (registered 2026-12-20)."""
+"""Wars, rearmament or Beijing: what moves the prices of military metals?"""
 
 __version__ = "0.1.0"

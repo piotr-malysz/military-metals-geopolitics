@@ -150,7 +150,7 @@ def load_gpr(refresh: bool = False) -> pd.DataFrame:
 
 
 def parse_ai_gpr(payload: bytes) -> pd.DataFrame:
-    """Daily AI-GPR -> monthly means of the total, threats and acts components (the plan's sensitivity)."""
+    """Daily AI-GPR -> monthly means of the total, threats and acts components (a sensitivity)."""
     x = pd.read_csv(io.BytesIO(payload), usecols=["Date", "GPR_AI", "THREATS_GPR_AI", "ACTS_GPR_AI"])
     x["month"] = pd.PeriodIndex(pd.to_datetime(x.pop("Date")), freq="M")
     m = x.groupby("month").mean()

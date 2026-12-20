@@ -1,4 +1,4 @@
-"""War shocks and events, China supply events and rearmament (PLAN.md, "Events")."""
+"""War shocks and events, China supply events and rearmament."""
 
 from __future__ import annotations
 

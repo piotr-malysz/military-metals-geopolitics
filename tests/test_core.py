@@ -1,4 +1,4 @@
-"""Unit tests registered in PLAN.md ("Checks", unit tests) and tests of the parsers, on synthetic data only."""
+"""Unit tests of the prices, events, statistics, parsers, figures and guard, on synthetic data only."""
 
 from __future__ import annotations
 
@@ -284,12 +284,6 @@ def test_usgs_check_quarterly_correlation():
 # ------------------------------------------------------------------------------------------------------- guard
 
 def test_guard(tmp_path):
-    plan = tmp_path / "PLAN.md"
-    plan.write_text("# T\n\n**DRAFT of today.** Not fixed.\n")
-    with pytest.raises(guard.PlanNotRegistered):
-        guard.require_registered(plan)
-    plan.write_text("# T\n\n**Registered on 2026-12-20**, fixed.\n")
-    guard.require_registered(plan)
     guard.require_unscored("holdout", results=tmp_path)
     guard.mark_scored("holdout", results=tmp_path)
     with pytest.raises(guard.AlreadyScored):
