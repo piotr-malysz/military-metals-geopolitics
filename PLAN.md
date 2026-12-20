@@ -124,17 +124,41 @@ on 2026-12-06 and 2026-12-08, no history yet; noted as the first exchange hedge 
 - **Sanctions on metal producers** (for example on Russia from 2022) are listed beside the war events they follow,
   because a war can raise a price by cutting supply rather than through demand for weapons.
 - **China supply events C (dated, signed).** Measures that tighten (+1) or ease (-1) exports of tungsten or antimony,
-  taken from the OECD Inventory of Export Restrictions and checked against the official notice of China's Ministry
-  of Commerce or Customs before registration. Draft list:
-  - 2015 (date to take from the Inventory): tungsten export quotas removed after the WTO reports on DS431-433
-    (Appellate Body 2014-08-07, adopted 2014-08-29), -1;
-  - 2024-08-14/15: antimony export controls announced (dated 14 August by CSIS), effective 2024-09-15, +1;
-  - 2024-12-03: exports of antimony (with gallium and germanium) to the US banned, +1;
-  - 2025-02-04: export licensing for tungsten products, APT included, +1;
-  - 2025-11-09: the US-specific antimony ban suspended, -1;
-  - 2025-12 (date to check): tungsten export licences limited to 15 firms for 2026-2027, +1;
-  - 2026-07 (date to check): 14 European entities added to the antimony export-control list, +1;
-  - annual tungsten mining quotas: included only if a rule for a "large" change can be fixed before registration.
+  dated by the month of the official announcement. Checked on 2026-12-20 against the notices of China's Ministry of
+  Commerce (MOFCOM), the General Administration of Customs (GAC) and the Ministry of Finance, as reported by the IEA
+  policy database, Global Trade Alert, WTO notifications, USTR and the Chinese official press. The OECD Inventory's
+  annual records are compared with this list when the data are built; a difference is reported, the list is not
+  changed.
+
+  | month | measure | metal | sign |
+  |---|---|---|---|
+  | 2014-12 | export quotas on tungsten (with rare earths and molybdenum) abolished from 2015-01-01, after WTO DS431-433; first 2015 quota notice of 2014-12-29 lists none | tungsten | -1 |
+  | 2015-04 | export duties on tungsten (with rare earths and molybdenum) abolished from 2015-05-01 (Ministry of Finance) | tungsten | -1 |
+  | 2016-10 | antimony left out of the 2017 export quotas, MOFCOM Announcement 60 of 2016 (2016-10-30), which lists only silver, phosphate rock and licorice; antimony had quotas in 2016 (challenged in WTO DS508/DS509) | antimony | -1 |
+  | 2024-08 | export licensing for antimony ores, metal and oxides, MOFCOM/GAC Announcement 33 of 2024 (2024-08-15), effective 2024-09-15 | antimony | +1 |
+  | 2024-12 | exports of antimony (with gallium, germanium, superhard materials) to the US not licensed in principle, MOFCOM Announcement 46 of 2024 (2024-12-03) | antimony | +1 |
+  | 2025-02 | export licensing for tungsten items, APT included, MOFCOM/GAC Announcement 10 of 2025 (2025-02-04), effective at once | tungsten | +1 |
+  | 2025-11 | the US clause of Announcement 46 suspended to 2026-11-27, MOFCOM Announcement 72 of 2025 (2025-11-09) | antimony | -1 |
+  | 2026-07 | 14 EU entities put on China's export-control list, barring dual-use items including tungsten and antimony, MOFCOM Announcement 30 of 2026 (2026-07-24), a reply to the EU's 21st sanctions package against Russia | both | +1 |
+
+  Not coded, by rule:
+  - routine renewals: the state-trading regime for tungsten and antimony exports (MOFCOM Announcement 68 of 2025 and
+    the 2026-2027 lists of December 2025, with 15 tungsten and 11 antimony exporters, the same numbers as before);
+    the extension of the US suspension to 2027-01-27 (MOFCOM Announcement 59 of 2026, 2026-11-24), which keeps the
+    status quo and falls after the last Comext month;
+  - mining quotas (annual tungsten quotas; the antimony mining quota of 2009-2014): not published consistently (a
+    2026 tungsten batch was not made public), so neither direction is coded;
+  - measures before 2009: the OECD Inventory starts in 2009 and the earlier notices were not compiled, so H2 uses
+    2009-01 onwards; this is a limitation for the research sample;
+  - the October 2025 package (MOFCOM/GAC Announcements 55-58, MOFCOM 61 and 62) and its suspension (Announcement 70
+    of 2025): it covers superhard materials (synthetic diamond), rare earths, rare-earth equipment, lithium batteries
+    and graphite anodes, and no tungsten or antimony items;
+  - annual export quota settings while quotas existed (tungsten to 2014, antimony to 2016): routine, not coded; only
+    the end of each quota regime is coded;
+  - export duties on antimony (challenged in WTO DS508): the date they ended is not yet confirmed (see "Open
+    decisions").
+  The 2026-07 event follows EU sanctions on Russia, so it is also listed beside the war events (see "Sanctions on
+  metal producers" above).
 - **Rearmament R.** Annual growth of world military spending (SIPRI, constant USD); sensitivity: European NATO
   members only.
 
@@ -161,10 +185,11 @@ t-3 to t; Newey-West errors with h + 1 lags. Each test is run for tungsten and a
   to s(acts) is positive. Four one-sided tests (two metals, two components), Holm-corrected, research sample;
   confirmed in the holdout if the sign holds and the Holm-corrected p < 0.10. The whole response path from 0 to 12
   months is reported, for e and for each leg.
-- **H2 (policy or war).** Over the whole sample, Chinese supply events explain more of the monthly changes in e than
-  war shocks: in the regression with both (China events as signed dummies for months 0 to +3, both war components
-  with three lags), the partial R-squared of the China block exceeds that of the war block. Test: stationary block
-  bootstrap of the difference (mean block 6 months). Also reported event by event.
+- **H2 (policy or war).** From 2009-01 (the period in which China's measures are coded) to the end of the data,
+  Chinese supply events explain more of the monthly changes in e than war shocks: in the regression with both (China
+  events as signed dummies for months 0 to +3, both war components with three lags), the partial R-squared of the
+  China block exceeds that of the war block. Test: stationary block bootstrap of the difference (mean block 6 months).
+  Also reported event by event.
 - **H3 (does the premium last?).** After dated war events, the excess price falls back: the local-projection
   response to the war-event dummy at h = 12 is below that at h = 3. Test: permutation, with pseudo-events drawn from
   months without a real event within 6 months (10,000 draws), one-sided; Holm across the two metals. The decision
@@ -254,14 +279,16 @@ and after China tightening events, months -3 to +12; (3) China's share of EU imp
 
 ## Open decisions
 
-1. The war-event threshold: the 97.5th percentile of the research sample, events within 6 months merged.
-2. The China event list: each entry checked against the OECD Inventory and the official notice; mining quotas in or
-   out.
-3. Buy Fastmarkets history for an exact Rotterdam price: no by default.
+1. Buy Fastmarkets history for an exact Rotterdam price: no by default.
+2. The end of China's export duties on antimony: take the year from the OECD Inventory (export taxes by HS6 and
+   year) and the Tariff Adjustment Plan that dropped them; code it -1 in the month that plan was published, or
+   leave it out if no official date can be found.
 
 The repository's name is left to the owner and is not part of the plan.
 
 Closed on 2026-12-20:
+- War events: the 97.5th percentile of the research sample, events within 6 months merged.
+- China events: the list in "Events", checked against the official notices; mining quotas not coded.
 - Metals: tungsten and antimony only.
 - War shocks: the classic Caldara-Iacoviello index (peer-reviewed) is primary, AI-GPR a sensitivity.
 - Control basket: copper and zinc.
@@ -286,5 +313,7 @@ The data audit read only the following; no excess price, regression, event windo
   quantity in all 334 months from 1999-01 to 2026-10; only the count of months was read, no value.
 - Caldara-Iacoviello monthly file (2026-12-20): column names and date ranges only; GPR, GPRT and GPRA run from
   1985-01 to 2026-11, the historical series GPRH, GPRHT and GPRHA from 1900-01. No value was read.
+- China event list (2026-12-20): dates and contents checked against the official notices and the trackers named in
+  "Events"; no price was looked at for the purpose.
 - Literature review (LITERATURE.md), 2026-12-20: no data were read; the price facts it quotes come from the
   publications themselves.
