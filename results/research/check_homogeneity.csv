@@ -1,0 +1,3 @@
+metal,cn8,months,months_hs6,months_differing,max_rel_diff_value,note
+tungsten,28418000,334,334,25,0.0269163,"the HS6 code has a single CN8 line (ending in 00), so Comext offers no finer code"
+antimony,81101000,298,298,47,0.000996844,"the HS6 code has a single CN8 line (ending in 00), so Comext offers no finer code"

@@ -1,0 +1,5 @@
+metal,component,h,coef,se,t,p,n,p_holm,supported
+tungsten,threats,3,-0.0171363,0.0184941,-0.926583,0.822449,243,1,False
+tungsten,acts,3,0.0142306,0.0164046,0.867477,0.193287,243,0.773147,False
+antimony,threats,3,0.0153763,0.0185519,0.82883,0.204102,207,0.773147,False
+antimony,acts,3,-0.00743943,0.0288715,-0.257674,0.601536,207,1,False

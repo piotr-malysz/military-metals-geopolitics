@@ -1,0 +1,3 @@
+metal,growth,years,n,slope,se,p,mde,p_holm,supported
+tungsten,world_growth,1999-2018,20,0.325615,1.68214,0.424339,4.18852,0.424339,False
+antimony,world_growth,2002-2018,17,1.57029,1.41354,0.142053,3.51972,0.284105,False

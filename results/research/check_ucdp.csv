@@ -1,0 +1,18 @@
+conflict_id,sides,episode_start,war_event_within_2m,event
+13692,"Government of Afghanistan - Government of United Kingdom, Government of United States of America",2001-10-07,True,2001-09
+420,"Government of Australia, Government of United Kingdom, Government of United States of America - Government of Iraq",2003-03-23,True,2003-03
+435,Government of Djibouti - Government of Eritrea,2008-06-11,False,
+294,Government of Cambodia (Kampuchea) - Government of Thailand,2011-04-28,True,2011-03
+11348,Government of South Sudan - Government of Sudan,2012-03-27,False,
+218,Government of India - Government of Pakistan,2013-10-04,False,
+409,Government of Eritrea - Government of Ethiopia,2016-06-13,False,
+14609,Government of Iran - Government of Israel,2018-04-29,False,
+274,Government of China - Government of India,2020-08-30,False,
+13324,Government of Kyrgyzstan - Government of Tajikistan,2021-05-01,False,
+13243,Government of Russia (Soviet Union) - Government of Ukraine,2022-02-24,True,2022-01
+16099,"Government of United Kingdom, Government of United States of America - Government of Yemen (North Yemen)",2024-02-03,False,
+11639,Government of Afghanistan - Government of Pakistan,2024-08-12,False,
+218,Government of India - Government of Pakistan,2025-05-07,True,2025-06
+16470,Government of Israel - Government of Yemen (North Yemen),2025-05-22,True,2025-06
+302,Government of Israel - Government of Syria,2025-07-16,True,2025-06
+294,Government of Cambodia (Kampuchea) - Government of Thailand,2025-07-26,True,2025-06
