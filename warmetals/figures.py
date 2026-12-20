@@ -1,4 +1,4 @@
-"""The three figures of the README (PLAN.md, "Repository layout"): the excess price with events, the average path
+"""The three figures of the README: the excess price with events, the average path
 after war events and after China's tightening events, and China's share of EU imports. Each figure's data are
 written beside it as CSV (computed from Eurostat Comext and the GPR index)."""
 

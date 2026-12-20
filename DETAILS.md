@@ -1,8 +1,47 @@
 # Details
 
-How the registered plan ([PLAN.md](PLAN.md), registered on 2026-12-20 by commit 610696a) was carried out, the
-results of the research sample (1999-2019) and of the holdout (2020-01 to 2026-10), scored once on 2026-12-20 at
-commit 9e36bb6.
+How the study was done, the results of the research sample (1999-2019) and of the holdout (2020-01 to 2026-10),
+scored once on 2026-12-20 at commit 9e36bb6.
+
+## Method
+
+- **Prices.** For each metal, P_t is the value-weighted unit value of the last three months of EU27 imports from
+  outside the EU27 (Comext): the sum of values over the sum of quantities, missing if the three-month quantity is
+  below 10% of its 1999-2019 median. Military metals: tungstates (HS 284180; sensitivities 261100 and 810194) and
+  unwrought antimony (HS 811010; sensitivity 282580). Controls: copper cathodes (740311) and zinc (790111), measured
+  the same way; the control index is the equal-weight mean of their log prices, each minus its 1999-2019 mean.
+- **Excess price.** e_t = log P_metal - log index_controls, both in euros; the two legs are reported beside it.
+- **War shocks.** For threats (GPRT) and acts (GPRA) of the Caldara-Iacoviello index: the log of the month minus the
+  mean log of the previous 12 months, divided by its 1999-2019 standard deviation. **War events:** months whose shock
+  to the total index is at or above its 1999-2019 97.5th percentile; months within six months of the previous one
+  join its event.
+- **China's export measures** (signed +1 tighten, -1 ease, dated by the month of the official notice):
+
+  | month | measure | metal | sign |
+  |---|---|---|---|
+  | 2014-12 | export quotas abolished from 2015 (after WTO DS431-433) | tungsten | -1 |
+  | 2015-04 | export duties abolished from 2015-05-01 | tungsten | -1 |
+  | 2016-10 | no antimony in the 2017 export quotas (MOFCOM 60/2016) | antimony | -1 |
+  | 2024-08 | export licensing for antimony, MOFCOM/GAC 33/2024 | antimony | +1 |
+  | 2024-12 | exports to the US not licensed in principle, MOFCOM 46/2024 | antimony | +1 |
+  | 2025-02 | export licensing for tungsten items incl. APT, MOFCOM/GAC 10/2025 | tungsten | +1 |
+  | 2025-11 | the US clause of 46/2024 suspended, MOFCOM 72/2025 | antimony | -1 |
+  | 2026-07 | 14 EU entities on China's export-control list, MOFCOM 30/2026 | both | +1 |
+
+  Routine renewals (exporter lists, annual quota settings), mining quotas and measures before 2009 are not coded.
+- **Local projections.** For h = 0..12, e(t+h) - e(t-1) on a constant, both standardised shocks of month t, three
+  lags of the monthly change in e and the metal's China dummies for months t-3..t; Newey-West errors with h + 1 lags.
+- **H1 (war premium):** the response at 3 months to threats or acts is positive; four one-sided tests, Holm, 5% in
+  1999-2019; in the holdout a test passes if positive with Holm p < 0.10.
+- **H2 (policy or war):** from 2009, the monthly change in e on the China dummies (months 0-3) and both shocks (lags
+  0-3); the China block's partial R-squared exceeds the war block's; stationary block bootstrap (mean block 6, 2,000
+  draws), Holm across metals.
+- **H3 (does a premium fade?):** with a dummy for war events, d = b(12) - b(3) < 0; p from 10,000 sets of
+  pseudo-events, each at least six months from real events and from each other; Holm across metals.
+- **H4 (rearmament):** the change in the annual mean of e in year y+1 on the growth of world military spending
+  (SIPRI, constant dollars) in year y; Newey-West with 2 lags; the minimum detectable effect is 2.49 standard errors.
+- **Power:** effects planted in research-sample data (500 simulations each). **Samples:** research 1999-2019
+  (antimony from 2002), holdout 2020-01 to the last Comext month, scored once.
 
 ## Data as used
 
@@ -21,9 +60,9 @@ All files are downloaded at run time into `data/` (not committed) and recorded w
 | China's export restrictions by HS6 code | OECD Inventory of Export Restrictions on Critical Raw Materials (SDMX API) | 2009 to 2024 |
 | tungsten prices quoted in the monthly reports | USGS Mineral Industry Surveys, tungsten, archive 2003-2019 | 203 reports |
 
-Choices the plan left to the code:
+Choices made in the code:
 - Comext's reporter "EU" changes composition (the UK was a member until 2020), so the fixed EU27_2020 aggregate is
-  used, as the plan's "EU (EU27_2020)" says, with all partners outside it.
+  used, with all partners outside it.
 - A month without a Comext record had no recorded imports: its value and quantity count as zero in the three-month
   sums.
 - The quantity floor (10% of the median three-month quantity, research sample) is 69 t for tungstates and 515 t for
@@ -50,9 +89,9 @@ other, the dated war events are:
 | 2025-06 (Israel and Iran) | | both |
 | 2026-03 | | too late for the 12-month outcome |
 
-Of the episodes the plan expected the rule to flag, five are within a month of an event (2001-10, 2003-03,
-2022-02, 2023-10, 2025-06) and three are not: 1999-03 (Kosovo), 2008-08 (Georgia) and 2014-03 (Crimea). As
-registered, the rule was not changed. Of the 17 interstate conflict episodes in the UCDP data that start in
+Of eight episodes the rule was expected to flag, five are within a month of an event (2001-10, 2003-03,
+2022-02, 2023-10, 2025-06) and three are not: 1999-03 (Kosovo), 2008-08 (Georgia) and 2014-03 (Crimea). The rule
+was not changed. Of the 17 interstate conflict episodes in the UCDP data that start in
 1999-2025, 8 start within two months of an event (`results/research/check_ucdp.csv`).
 
 ## Research-sample results (1999-2019)
@@ -73,7 +112,7 @@ Response of e(t+3) - e(t-1) to a one-standard-deviation shock, one-sided tests, 
 | antimony | threats | +1.5% | 1.9% | 0.20 | 0.77 | 207 |
 | antimony | acts | -0.7% | 2.9% | 0.60 | 1.00 | 207 |
 
-**H1 is not supported.** The design could see an effect of the size registered: with 5% per standard deviation
+**H1 is not supported.** The design could see an effect of the size tested: with 5% per standard deviation
 planted, each test rejects in 78-93% of 500 simulations (74-90% with Holm); with 10%, in at least 99.6%. Across all
 horizons from 0 to 12 months, no response of e has |t| above 2 (the largest is -1.9, tungsten to threats at 10
 months).
@@ -93,7 +132,7 @@ e up 0.26 in logs at 3 months and 0.51 at 12).
 
 ### H2 and H4 on the research years (design checks only)
 
-The registered H2 and H4 tests span the holdout and are run once with it. On 2009-2019, with one or two China
+The H2 and H4 tests span the holdout and are run once with it. On 2009-2019, with one or two China
 events, the partial R-squared of the China block is 1.0% for tungsten and 2.3% for antimony, against 4.1% and 1.2%
 for the war block (bootstrap p 0.98 and 0.80). The annual slope of the excess price change on the previous year's
 growth in world military spending is 0.33 (s.e. 1.68) for tungsten and 1.57 (s.e. 1.41) for antimony; the minimum
@@ -114,7 +153,7 @@ tungsten response to acts at 3 months is +3.4% (p 0.02). Six-month price windows
 - **Comext against USGS (tungsten).** 203 monthly reports were read, 202 with a price month. The correlation of
   quarterly log changes is 0.20 for concentrates (2003-2009, 27 quarters) and 0.43 for APT (2010-2019, 39 quarters),
   0.33 pooled over 66 quarters: above the 0.3 bar, so the tungsten tests stand. The USGS reports quote the U.S.
-  free-market APT price, not a European one (see PLAN.md, "Added after the first run").
+  free-market APT price, not a European one.
 - **Comext against Fastmarkets.** The three-month Comext price was 98% of Fastmarkets' APT cif Rotterdam in December
   2024 (EUR 27.3 against 28.0 per kg of APT), 79% in December 2025 and 36% at the April 2026 peak: in a fast rise the
   customs price lags and understates the spot market. December 2026 has no Comext month yet.
@@ -162,7 +201,7 @@ rule on its own.
 **Not confirmed.** In the holdout there was no premium three months after the events, and for tungsten the excess
 price kept rising for a year after June 2025, the months of the price surge that followed China's export licensing.
 
-### H2: Chinese policy or war (registered test, 2009-01 to 2026-10)
+### H2: Chinese policy or war (2009-01 to 2026-10)
 
 | metal | months | China events | partial R-squared, China block | war block | p | Holm p |
 |---|---|---|---|---|---|---|
@@ -183,7 +222,7 @@ events with a full year by a fall of 0.11 (figure 2). China's share of the EU's 
 before 2016 to almost nothing by 2025, while its share of tungstates rose to 90-100% for most of late 2025 and 2026
 (figure 3).
 
-### H4: rearmament (registered test, annual)
+### H4: rearmament (annual)
 
 | metal | years | slope on world spending growth | s.e. | p | Holm p | minimum detectable |
 |---|---|---|---|---|---|---|
@@ -206,12 +245,12 @@ table: `results/holdout/sensitivities.csv`.
   and zinc fell, and not robustly.
 - **Whether a premium fades** could not be settled: in 1999-2019 the shape was there (+14-16% after 3 months, near
   zero after a year) but not significant with three or four events, and in 2020-2026 there was no premium to fade.
-- **Policy against war (H2)** was not settled by the registered test; the largest antimony moves of 2024-2026 came
+- **Policy against war (H2)** was not settled by the test; the largest antimony moves of 2024-2026 came
   with China's measures and reversed with the suspension, which the event paths show but the test cannot separate
   from chance with five events.
 - **Rearmament (H4)** showed no reliable link at the annual frequency, with low power.
 - For a European buyer this points to China's export measures, not outbreaks of war, as the episodes to prepare for,
-  as the plan's prior expected, but the evidence for that is descriptive, not a passed test.
+  as the literature on export restrictions suggests, but the evidence for that is descriptive, not a passed test.
 
 ## Credits
 

@@ -1,5 +1,5 @@
-"""Builds the inputs of the tests from the downloaded data, for the primary specification and each registered
-sensitivity (PLAN.md, "Checks")."""
+"""Builds the inputs of the tests from the downloaded data, for the primary specification and each
+sensitivity."""
 
 from __future__ import annotations
 

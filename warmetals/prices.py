@@ -1,4 +1,4 @@
-"""Prices from customs values (PLAN.md, "Metals and prices"): value-weighted unit values over a window of months,
+"""Prices from customs values: value-weighted unit values over a window of months,
 a quantity floor fixed on the research sample, the control index and the excess price."""
 
 from __future__ import annotations

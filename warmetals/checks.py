@@ -1,4 +1,4 @@
-"""The registered checks (PLAN.md, "Checks"): Comext against USGS and Fastmarkets, the homogeneity of the codes, the
+"""The checks: Comext against USGS and Fastmarkets, the homogeneity of the codes, the
 war-event rule against UCDP, and the China event list against the OECD Inventory."""
 
 from __future__ import annotations
