@@ -268,6 +268,7 @@ Closed on 2026-12-20:
 - Horizons: the premium at 3 months (H1) and its fade from 3 to 12 months (H3); responses are estimated and
   reported to 12 months.
 - The daily layer (S1, palladium and gold against copper on daily geopolitical shocks): dropped.
+
 ## Data checks before registration (2026-12-20)
 
 The data audit read only the following; no excess price, regression, event window or test was computed.
