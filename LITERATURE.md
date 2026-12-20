@@ -21,15 +21,15 @@ this project.
 - **Baur, D. G. and L. A. Smales (2020).** Hedging geopolitical risk with precious metals. *Journal of Banking &
   Finance* 117, 105823, doi:10.1016/j.jbankfin.2020.105823. **[peer-reviewed]**
   Precious metals hedge geopolitical risk, threats more than acts; only gold and silver are safe havens in extreme
-  episodes; stocks and bonds fall with geopolitical risk. *Here:* the daily layer S1 should separate threats and
-  acts, and gold is expected to respond to threats.
+  episodes; stocks and bonds fall with geopolitical risk. *Here:* the case for separating threats and acts; the
+  daily test on precious metals that would have used this was dropped from the plan (2026-12-20).
 - **Saadaoui, J., R. Smyth and J. Vespignani (2024).** Ensuring the security of the clean energy transition:
   examining the impact of geopolitical risk on the price of critical minerals. MPRA Paper 122858. **[working
   paper]**
   Monthly World Bank prices of aluminium, copper, nickel, platinum, tin and zinc, 1985-2024, with constant and
   time-varying local projections: threats move prices more than acts, responses build over years (reported at 48
-  months), and they are larger where supply is less elastic. *Here:* test threats and acts separately and follow
-  the response over a longer horizon than three months.
+  months), and they are larger where supply is less elastic. *Here:* test threats and acts separately; slow build-up
+  is a reason why a premium at 3 months may be small (the plan tests 3 months and the fade from 3 to 12).
 - **Saadaoui, J., R. Smyth, J. Vespignani and Y. Wang (2026).** Use-specific storage premia and market stabilization
   for critical minerals in the presence of geopolitical risk. MPRA Paper 128022. **[working paper]**
   After shocks to US-China relations, broad-use metals fall in price and are stockpiled, while metals with
@@ -107,7 +107,7 @@ this project.
 - **Zhu, Y., D. Xu, J. Cheng and S. H. Ali (2018).** Estimating the impact of China's export policy on tin prices: a
   mode decomposition counterfactual analysis method. *Resources Policy* 59, 250-264. **[peer-reviewed]**
   China managed tin exports by quota from 2002 and abolished quotas and tariffs on refined tin in January 2017.
-  *Here:* tin, a control metal, had its own Chinese policy events, so a sensitivity drops it from the basket.
+  *Here:* tin had its own Chinese policy events, so it is not a control metal.
 - **Kowalski, P. and C. Legendre (2023).** Raw materials critical for the green transition: production,
   international trade and export restrictions. OECD, TAD/TC/WP(2022)12/FINAL. **[official]**
 - **OECD (2026).** *OECD Inventory of Export Restrictions on Critical Raw Materials 2026*. **[official]**
@@ -161,7 +161,7 @@ this project.
   USGS, and the most homogeneous code (unwrought antimony) is primary for antimony.
 - **Jordà, Ò. (2005).** Estimation and inference of impulse responses by local projections. *American Economic
   Review* 95(1), 161-182, doi:10.1257/0002828053828518. **[peer-reviewed]**
-  *Here:* the response of prices to war shocks at each horizon from 0 to 24 months, one regression per horizon;
+  *Here:* the response of prices to war shocks at each horizon from 0 to 12 months, one regression per horizon;
   the premium (H1) and its fade (H3) are read off the same responses.
 - **Conley, T. G. and C. R. Taber (2011).** Inference with "difference in differences" with a small number of
   policy changes. *Review of Economics and Statistics* 93(1), 113-125, doi:10.1162/REST_a_00049. **[peer-reviewed]**
@@ -172,15 +172,16 @@ this project.
 
 1. **Threats and acts.** Both precious metals (Baur and Smales 2020) and base metals (Saadaoui et al. 2024) respond
    more to threats than to acts. H1 is tested on both components, not on acts alone.
-2. **Horizon.** Responses of metal prices to geopolitical risk build over years (Saadaoui et al. 2024), and supply
-   shocks last up to five years (Stuermer 2018). Fixed windows of 0-3 and 3-12 months are replaced by local
-   projections from 0 to 24 months.
+2. **Horizon.** Fixed windows are replaced by local projections from 0 to 12 months; the premium is tested at 3
+   months and its fade from 3 to 12 (decided 2026-12-20). Responses of metal prices to geopolitical risk build over
+   years (Saadaoui et al. 2024) and supply shocks last up to five years (Stuermer 2018), so a small premium at 3
+   months would not rule out a slower one.
 3. **Each leg separately.** Broad-use metals fall after geopolitical shocks (Saadaoui et al. 2026), so a rise in the
    excess price could come from the control basket. The responses of the military metal and of the basket are
    reported beside the excess.
 4. **Controls.** Aluminium is on NATO's list and nickel has the largest defence share of the base metals, so both
-   leave the basket: the controls are copper, zinc and tin; tin had Chinese export quotas until 2017 (Zhu et al.
-   2018), so a sensitivity drops it. The World Bank index of all six base metals stays as a sensitivity.
+   leave the basket, and so does tin, which had Chinese export quotas until 2017 (Zhu et al. 2018): the controls
+   are copper and zinc (decided 2026-12-20), with their World Bank prices as a sensitivity.
 5. **Which metals are "military".** Tungsten is on NATO's list; antimony is not, but ammunition is a large share of
    its US use. Antimony stays, with the classification stated.
 6. **China events from an official register.** The OECD Inventory records export restrictions by HS6 from official
