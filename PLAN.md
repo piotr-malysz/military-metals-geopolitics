@@ -81,7 +81,8 @@ turned into a decision rule for a buyer and an investor.
 | World Bank, Commodity Price Data (Pink Sheet), monthly | copper and zinc, from 1960 | free | sensitivity: the controls at exchange prices |
 | USGS, Mineral Industry Surveys, tungsten (monthly PDFs, archive from 2003) | tungsten concentrate prices 2003-2009 and European APT prices about 2010-2019 (Metal Bulletin), APT monthly averages 2024-2025 (Argus); 2021-2022 only percentage changes | free | validation of the Comext tungsten price only; parsed at run time; the prices come from Metal Bulletin and Argus, so the series is not committed or published |
 | Fastmarkets figures quoted in its public articles | APT cif Rotterdam and Baltimore on a few dates (2024-12-06, 2025-12-05, 2026-04-24 peak, 2026-12-04) | public articles only | validation points, quoted with source; no subscription data |
-| Caldara-Iacoviello GPR and AI-GPR (matteoiacoviello.com) | GPR daily from 1985 and monthly from 1900; AI-GPR daily from 1960 with acts and threats | free; the authors ask for the website and the download date to be cited | downloaded at run time |
+| Caldara-Iacoviello GPR, monthly file (matteoiacoviello.com, data_gpr_export.xls) | recent index from 10 newspapers, 1985-01 to 2026-11 at the check: GPR (total), GPRT (threats), GPRA (acts), 1985-2019 = 100 | free; the authors ask for the website and the download date to be cited | primary war-shock measure; downloaded at run time |
+| AI-GPR (Iacoviello and Tong 2026, matteoiacoviello.com) | daily from 1960, with threats and acts components | free, same request | sensitivity only (a working paper) |
 | OECD Inventory of Export Restrictions on Critical Raw Materials | export restrictions by country and HS6 product, from 2009, tungsten and antimony included; official sources only | free | the source of the China event list, with the official notices |
 | SIPRI Military Expenditure Database | military spending by country, 1949-2025, constant USD and share of GDP | free for non-commercial use with reference to SIPRI; commercial use (including internal tools) needs a licence | downloaded at run time; only statistics published |
 | UCDP datasets (Uppsala) | armed conflicts and events from 1989 | free, no registration; cite the UCDP articles | check of the war-event rule only |
@@ -113,12 +114,13 @@ on 2026-12-06 and 2026-12-08, no history yet; noted as the first exchange hedge 
 
 ## Events
 
-- **War shocks (continuous), two of them:** s_t(threats) and s_t(acts), each the log of the month's mean AI-GPR
-  component minus the mean of the same over the previous 12 months. Used in H1.
-- **War events (dated).** Months in which the total AI-GPR shock is at or above the 97.5th percentile of the research
-  sample; events within 6 months of each other are merged into the first. Used in H3. The rule is checked against
-  UCDP interstate onsets and major escalations: it is expected to flag at least 1999-03, 2001-10, 2003-03, 2008-08,
-  2014-03, 2022-02, 2023-10 and 2025-06; any miss is reported, the rule is not tuned.
+- **War shocks (continuous), two of them:** s_t(threats) and s_t(acts): the log of the classic monthly index, GPRT
+  for threats and GPRA for acts, minus the mean of its log over the previous 12 months. Used in H1. The same built
+  from monthly means of the daily AI-GPR components is a sensitivity.
+- **War events (dated).** Months in which the shock to the total index (GPR) is at or above the 97.5th percentile of
+  the research sample; events within 6 months of each other are merged into the first. Used in H3. The rule is
+  checked against UCDP interstate onsets and major escalations: it is expected to flag at least 1999-03, 2001-10,
+  2003-03, 2008-08, 2014-03, 2022-02, 2023-10 and 2025-06; any miss is reported, the rule is not tuned.
 - **Sanctions on metal producers** (for example on Russia from 2022) are listed beside the war events they follow,
   because a war can raise a price by cutting supply rather than through demand for weapons.
 - **China supply events C (dated, signed).** Measures that tighten (+1) or ease (-1) exports of tungsten or antimony,
@@ -198,7 +200,7 @@ h = 3 that fades by half or fully by h = 12 is added, and the rejection rate is 
 - **Event rule:** the war-event rule against the UCDP list (see "Events").
 - **Sensitivities:** the World Bank control index; a floor of 5% and 20%; one-month and six-month price windows;
   the alternative HS codes; China-only prices; leaving out 2020-03 to 2020-06 (pandemic shipping); the classic GPR
-  threats and acts instead of AI-GPR.
+  AI-GPR threats and acts instead of the classic index.
 - **Unit tests:** unit values from synthetic value and quantity; the floor; no look-ahead in s_t (data after month
   t leave s_t unchanged); permutation p-values on synthetic data with and without a planted effect.
 
@@ -252,15 +254,16 @@ and after China tightening events, months -3 to +12; (3) China's share of EU imp
 
 ## Open decisions
 
-1. Name of the repository: proposal `commodity-war-premium`.
-2. Metals: tungsten and antimony only, or also bismuth, molybdenum or rare earths (more events, less "military")?
-3. The war-event threshold (97.5th percentile, 6-month merging); the AI-GPR index as primary and the classic index
-   as sensitivity, or the reverse (the classic index is peer-reviewed, AI-GPR is a working paper).
-4. The China event list: each entry checked against the OECD Inventory and the official notice; mining quotas in or
+1. The war-event threshold: the 97.5th percentile of the research sample, events within 6 months merged.
+2. The China event list: each entry checked against the OECD Inventory and the official notice; mining quotas in or
    out.
-5. Buy Fastmarkets history for an exact Rotterdam price: no by default.
+3. Buy Fastmarkets history for an exact Rotterdam price: no by default.
+
+The repository's name is left to the owner and is not part of the plan.
 
 Closed on 2026-12-20:
+- Metals: tungsten and antimony only.
+- War shocks: the classic Caldara-Iacoviello index (peer-reviewed) is primary, AI-GPR a sensitivity.
 - Control basket: copper and zinc.
 - Horizons: the premium at 3 months (H1) and its fade from 3 to 12 months (H3); responses are estimated and
   reported to 12 months.
@@ -280,5 +283,7 @@ The data audit read only the following; no excess price, regression, event windo
   UN Comtrade: one preview request (US imports of 284180, 2025-01), which works without a key.
 - Comext, control metals (2026-12-20, after the basket was decided): HS 740311 and 790111, extra-EU, have a
   quantity in all 334 months from 1999-01 to 2026-10; only the count of months was read, no value.
+- Caldara-Iacoviello monthly file (2026-12-20): column names and date ranges only; GPR, GPRT and GPRA run from
+  1985-01 to 2026-11, the historical series GPRH, GPRHT and GPRHA from 1900-01. No value was read.
 - Literature review (LITERATURE.md), 2026-12-20: no data were read; the price facts it quotes come from the
   publications themselves.

@@ -12,12 +12,12 @@ this project.
 - **Caldara, D. and M. Iacoviello (2022).** Measuring geopolitical risk. *American Economic Review* 112(4),
   1194-1225, doi:10.1257/aer.20191823. **[peer-reviewed]**
   A news-based index of adverse geopolitical events, daily from 1985 and monthly from 1900, split into threats and
-  acts. *Here:* the war-shock measure.
+  acts. *Here:* the primary war-shock measure (decided 2026-12-20): GPRT for threats, GPRA for acts.
 - **Iacoviello, M. and J. Tong (2026).** The AI-GPR index: measuring geopolitical risk using artificial
   intelligence. Draft of 6 March 2026, Federal Reserve Board. **[working paper]**
   A language model scores about five million articles of three US newspapers for geopolitical risk, daily from
   1960, with threats, acts and oil-specific components; fewer false positives than keyword counting. *Here:* the
-  primary shock series; the classic index is a sensitivity.
+  sensitivity only; the classic, peer-reviewed index is primary.
 - **Baur, D. G. and L. A. Smales (2020).** Hedging geopolitical risk with precious metals. *Journal of Banking &
   Finance* 117, 105823, doi:10.1016/j.jbankfin.2020.105823. **[peer-reviewed]**
   Precious metals hedge geopolitical risk, threats more than acts; only gold and silver are safe havens in extreme
